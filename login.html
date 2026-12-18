@@ -84,11 +84,22 @@
       <img src="./inglisoar-icon-192.png" alt="Inglisoar Academy" />
       <div>
         <h1>Inglisoar Academy</h1>
-        <p>Masukkan kode akses akun</p>
+        <p>Masukkan nama dan kode akses akun</p>
       </div>
     </div>
 
     <form id="loginForm">
+      <div class="field">
+        <label for="userName">Nama Anda</label>
+        <input
+          id="userName"
+          type="text"
+          placeholder="Contoh: Rina"
+          autocomplete="name"
+          required
+        />
+      </div>
+
       <div class="field">
         <label for="accessCode">Kode Akun</label>
         <input
@@ -128,12 +139,18 @@
       e.preventDefault();
       errorMsg.textContent = '';
 
+      const userName = document.getElementById('userName').value.trim();
       const inputCode = normalizeCode(document.getElementById('accessCode').value);
+
+      if (!userName) {
+        errorMsg.textContent = 'Nama wajib diisi.';
+        return;
+      }
 
       if (inputCode === VALID_CODE) {
         localStorage.setItem('inglisoar-session', JSON.stringify({
           role: 'member',
-          name: 'Akun Inglisoar',
+          name: userName,
           code: VALID_CODE,
           loginAt: Date.now()
         }));

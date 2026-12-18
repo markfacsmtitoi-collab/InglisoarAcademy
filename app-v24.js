@@ -251,7 +251,10 @@ window.inglisoarAuth = {
     const s = this.getSession();
     const el = document.getElementById(containerId);
     if (!s || !el) return;
-    const roleLabel = s.role === 'guru' ? '👩‍🏫 Guru' : `👦 Siswa${s.kelas ? ' · ' + s.kelas : ''}`;
+    const roleLabel =
+      s.role === 'guru' ? '👩‍🏫 Guru' :
+      s.role === 'siswa' ? `👦 Siswa${s.kelas ? ' · ' + s.kelas : ''}` :
+      '👤 Member';
     el.innerHTML = `
       <span class="session-pill">${roleLabel}: <strong>${s.name || 'Pengguna'}</strong></span>
       <button type="button" class="logout-btn" onclick="window.inglisoarAuth.logout()">Keluar</button>
@@ -259,8 +262,14 @@ window.inglisoarAuth = {
   }
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+function initInglisoarAuth() {
   if (window.inglisoarAuth.requireLogin()) {
     window.inglisoarAuth.renderBadge();
   }
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initInglisoarAuth);
+} else {
+  initInglisoarAuth();
+}

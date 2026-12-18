@@ -233,7 +233,7 @@ window.inglisoarAuth = {
   },
   requireLogin() {
     const s = this.getSession();
-    if (!s || !s.role) {
+    if (!s || !s.name) {
       window.location.replace('./login.html');
       return null;
     }
@@ -251,17 +251,12 @@ window.inglisoarAuth = {
     const s = this.getSession();
     const el = document.getElementById(containerId);
     if (!s || !el) return;
-    const roleLabel =
-      s.role === 'guru' ? '👩‍🏫 Guru' :
-      s.role === 'siswa' ? `👦 Siswa${s.kelas ? ' · ' + s.kelas : ''}` :
-      '👤 Member';
     el.innerHTML = `
-      <span class="session-pill">${roleLabel}: <strong>${s.name || 'Pengguna'}</strong></span>
+      <span class="session-pill">👤 Member: <strong>${s.name || 'Pengguna'}</strong></span>
       <button type="button" class="logout-btn" onclick="window.inglisoarAuth.logout()">Keluar</button>
     `;
   }
 };
-
 function initInglisoarAuth() {
   if (window.inglisoarAuth.requireLogin()) {
     window.inglisoarAuth.renderBadge();

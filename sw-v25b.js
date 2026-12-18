@@ -46,14 +46,21 @@ self.addEventListener('fetch', (e) => {
 
   e.respondWith(
     caches.match(e.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(e.request).then((res) => {
-        if (res.ok && (e.request.destination === 'image' || e.request.destination === 'audio' || e.request.destination === 'script' || e.request.destination === 'style')) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
-        }
-        return res;
-      });
-    })
-  );
-});
+     if (cached) return cached;
+        return fetch(e.request).then((res) => {
+          const isRangeRequest = e.request.headers.has('range');
+          if (
+            res &&
+            res.ok &&
+            res.status !== 206 &&
+            !isRangeRequest &&
+            (e.request.destination === 'image' || e.request.destination === 'audio')
+          ) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+          }
+          return res;
+        });
+      })
+    );
+  });

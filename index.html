@@ -32,6 +32,30 @@
 @media(max-width:680px){.hero{grid-template-columns:1fr}.heroText{padding:22px 20px 18px}.heroArt{padding:0 12px 14px;min-height:0;height:auto}.heroArt img{height:auto;max-height:none;border-radius:15px}.hero h1{font-size:clamp(29px,8vw,39px)}.parentArt{max-height:230px}}
 .animalFeature{background:#e4f5da;border-color:#b6dca6}.vegFeature{background:#fff1ce;border-color:#ead28c}.writingBanner{background:#fff2db!important;border-color:#e8c17d!important;margin-bottom:12px}.writingBanner .videoBannerIcon{background:#fff!important;color:#9d6e13!important}.writingBanner .videoBannerAction{background:#f7ddaa!important;color:#845a13!important}
 .musicToggle{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#e4f3ff;border:1px solid #b9def5;color:#134c86;font-weight:900;font-size:27px;line-height:1}.musicToggle.muted{background:#f1f1f1;color:#8795a6;text-decoration:line-through}.speechButtons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.traceShortcut{margin:10px auto;display:block}.traceBoard{position:relative;overflow:hidden;background:white}.traceBoard #wsGuide{position:relative;display:block;width:100%;height:auto;pointer-events:none}.traceBoard #wsCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}.traceBoard #wsCanvas.eraserActive{cursor:cell}.traceTool{border:2px solid #c7d9eb;background:#eef7fe;border-radius:12px;font-weight:800;padding:10px 14px;min-height:44px;color:#28517d}.traceTool.selected{background:#dfedff;border-color:#3673b7;color:#163f72;box-shadow:0 2px 0 #a2c8e8}.traceTool#traceEraser.selected{background:#ffe6ef;border-color:#dc83a3;color:#943e61}.wsPalette{margin-top:12px}.tracePrompt{margin-top:10px}.tracePrompt button{font-size:14px}.traceBoard{margin-top:12px}.wsCanvasBox.traceBoard{border:2px solid #afc7df}
+.session-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.session-pill {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+.logout-btn {
+  border: 0;
+  background: #ef4444;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.logout-btn:hover {
+  background: #dc2626;
+}
 @media(max-width:680px){.headerRight{gap:5px}.musicToggle{width:34px;height:34px;font-size:22px;flex-shrink:0}.traceTool{padding:8px;font-size:12px}.wsTools{gap:6px}.wsSwatch{width:30px;height:30px}.headerRight .demo{font-size:10px;padding:5px}.brandIcon{width:42px;height:42px}.brand{font-size:16px}}
 @media(max-width:370px){.headerRight .demo{display:none}}
 /* Home: a colorful, visual activity dashboard, scoped so learning screens stay stable. */
@@ -123,7 +147,7 @@ footer{color:#30496b;background:#fffaf0dd;border-radius:14px;width:fit-content;m
  .screenHead{padding:8px 10px}
 }
 </style></head>
-<body><header><div class="topbar"><button class="brand" onclick="go('home')" aria-label="Inglisoar Academy, Home"><span class="brandIcon"><img src="inglisoar-logo.webp" alt=""></span><span>INGLISOAR<span class="brandSub">ACADEMY</span></span></button><div class="headerRight"><button class="musicToggle" id="musicToggle" onclick="toggleMusic()" aria-label="Matikan musik" aria-pressed="true" title="Musik">♫</button><span class="demo">V2.5</span><button class="starCounter" onclick="showRewards()" aria-label="Lihat progress belajar">⭐ <b id="stars">0</b></button></div></div></header>
+<body><header><div id="userSessionBar" class="session-bar"></div><div class="topbar"><button class="brand" onclick="go('home')" aria-label="Inglisoar Academy, Home"><span class="brandIcon"><img src="inglisoar-logo.webp" alt=""></span><span>INGLISOAR<span class="brandSub">ACADEMY</span></span></button><div class="headerRight"><button class="musicToggle" id="musicToggle" onclick="toggleMusic()" aria-label="Matikan musik" aria-pressed="true" title="Musik">♫</button><span class="demo">V2.5</span><button class="starCounter" onclick="showRewards()" aria-label="Lihat progress belajar">⭐ <b id="stars">0</b></button></div></div></header>
 <main id="app"></main>
 <dialog class="installDialog" id="installGuide" aria-labelledby="installGuideTitle"><button class="installClose" onclick="closeInstallGuide()" aria-label="Tutup panduan">×</button><h2 id="installGuideTitle">Pasang Inglisoar Academy</h2><div id="installGuideContent"></div><button class="primary" onclick="closeInstallGuide()">Mengerti</button></dialog>
 <nav class="bottomNav" aria-label="Menu utama">

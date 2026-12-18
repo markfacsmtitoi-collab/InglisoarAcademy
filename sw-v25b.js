@@ -1,1 +1,59 @@
-const CACHE='inglisoar-v2-5-wallpaper-repair';const files=["./", "app.js", "app-v11.js", "style-v11.css", "videos.js", "video-ui.js", "icon-512.png", "style.css", "content.js", "manifest.webmanifest", "icon-192.png", "owl.webp", "index.html", "audio/one.mp3", "audio/play.mp3", "audio/this-is-a-chicken.mp3", "audio/i-can-count-five.mp3", "audio/this-is-a-frog.mp3", "audio/this-is-a-tomato.mp3", "audio/goat.mp3", "audio/chili.mp3", "audio/touch-your-hand.mp3", "audio/red.mp3", "audio/this-is-my-grandfather.mp3", "audio/this-is-a-watermelon.mp3", "audio/this-is-an-avocado.mp3", "audio/ear.mp3", "audio/two.mp3", "audio/this-is-a-carrot.mp3", "audio/purple.mp3", "audio/this-is-a-rabbit.mp3", "audio/touch-your-nose.mp3", "audio/this-is-an-orange.mp3", "audio/this-is-a-strawberry.mp3", "audio/this-is-my-mother.mp3", "audio/this-is-my-baby.mp3", "audio/corn.mp3", "audio/sit-down.mp3", "audio/peach.mp3", "audio/this-is-a-broccoli.mp3", "audio/brush-teeth.mp3", "audio/this-is-a-chair.mp3", "audio/this-is-a-bird.mp3", "audio/this-is-a-cherry.mp3", "audio/this-is-a-sweet-potato.mp3", "audio/it-is-orange.mp3", "audio/this-is-a-pencil.mp3", "audio/chair.mp3", "audio/baby.mp3", "audio/onion.mp3", "audio/bag.mp3", "audio/lemon.mp3", "audio/i-play.mp3", "audio/this-is-a-bag.mp3", "audio/it-is-pink.mp3", "audio/cow.mp3", "audio/fish.mp3", "audio/i-can-count-nine.mp3", "audio/strawberry.mp3", "audio/this-is-a-cow.mp3", "audio/brown.mp3", "audio/this-is-an-onion.mp3", "audio/this-is-an-apple.mp3", "audio/sister.mp3", "audio/brother.mp3", "audio/this-is-my-father.mp3", "audio/this-is-a-book.mp3", "audio/this-is-a-tiger.mp3", "audio/head.mp3", "audio/sheep.mp3", "audio/this-is-a-pineapple.mp3", "audio/cucumber.mp3", "audio/i-eat.mp3", "audio/mushroom.mp3", "audio/this-is-a-coconut.mp3", "audio/pineapple.mp3", "audio/tiger.mp3", "audio/horse.mp3", "audio/orange.mp3", "audio/eat.mp3", "audio/this-is-a-mushroom.mp3", "audio/i-can-count-four.mp3", "audio/four.mp3", "audio/i-can-count-eight.mp3", "audio/this-is-a-dog.mp3", "audio/this-is-my-sister.mp3", "audio/three.mp3", "audio/this-is-a-zebra.mp3", "audio/it-is-brown.mp3", "audio/mango.mp3", "audio/green.mp3", "audio/eye.mp3", "audio/touch-your-head.mp3", "audio/it-is-black.mp3", "audio/yellow.mp3", "audio/dog.mp3", "audio/i-can-count-one.mp3", "audio/it-is-yellow.mp3", "audio/this-is-a-table.mp3", "audio/lion.mp3", "audio/nose.mp3", "audio/this-is-a-monkey.mp3", "audio/this-is-a-cat.mp3", "audio/garlic.mp3", "audio/black.mp3", "audio/monkey.mp3", "audio/sleep.mp3", "audio/nine.mp3", "audio/pea.mp3", "audio/white.mp3", "audio/run.mp3", "audio/i-brush-my-teeth.mp3", "audio/this-is-a-banana.mp3", "audio/giraffe.mp3", "audio/stand-up.mp3", "audio/this-is-a-cucumber.mp3", "audio/this-is-a-chili.mp3", "audio/foot.mp3", "audio/this-is-a-pear.mp3", "audio/touch-your-arm.mp3", "audio/eight.mp3", "audio/this-is-a-fish.mp3", "audio/watermelon.mp3", "audio/i-sleep.mp3", "audio/this-is-my-brother.mp3", "audio/this-is-a-garlic.mp3", "audio/cat.mp3", "audio/i-wake-up.mp3", "audio/this-is-an-eggplant.mp3", "audio/touch-your-mouth.mp3", "audio/touch-your-leg.mp3", "audio/snake.mp3", "audio/bird.mp3", "audio/it-is-red.mp3", "audio/this-is-a-pea.mp3", "audio/mother.mp3", "audio/rabbit.mp3", "audio/i-stand-up.mp3", "audio/i-run.mp3", "audio/i-can-count-ten.mp3", "audio/table.mp3", "audio/coconut.mp3", "audio/five.mp3", "audio/this-is-a-snake.mp3", "audio/chicken.mp3", "audio/this-is-a-horse.mp3", "audio/seven.mp3", "audio/ten.mp3", "audio/potato.mp3", "audio/six.mp3", "audio/this-is-an-elephant.mp3", "audio/this-is-a-corn.mp3", "audio/touch-your-eye.mp3", "audio/this-is-a-deer.mp3", "audio/father.mp3", "audio/this-is-a-grape.mp3", "audio/this-is-a-lemon.mp3", "audio/elephant.mp3", "audio/touch-your-foot.mp3", "audio/arm.mp3", "audio/deer.mp3", "audio/grandmother.mp3", "audio/cherry.mp3", "audio/leg.mp3", "audio/zebra.mp3", "audio/this-is-a-peach.mp3", "audio/this-is-a-duck.mp3", "audio/it-is-green.mp3", "audio/pencil.mp3", "audio/avocado.mp3", "audio/hand.mp3", "audio/it-is-purple.mp3", "audio/duck.mp3", "audio/i-can-count-six.mp3", "audio/banana.mp3", "audio/pink.mp3", "audio/this-is-a-sheep.mp3", "audio/touch-your-ear.mp3", "audio/this-is-a-mango.mp3", "audio/tomato.mp3", "audio/read.mp3", "audio/eggplant.mp3", "audio/wake-up.mp3", "audio/grape.mp3", "audio/i-can-count-three.mp3", "audio/this-is-a-goat.mp3", "audio/i-can-count-seven.mp3", "audio/grandfather.mp3", "audio/it-is-white.mp3", "audio/broccoli.mp3", "audio/i-read-a-book.mp3", "audio/this-is-a-lion.mp3", "audio/blue.mp3", "audio/frog.mp3", "audio/it-is-blue.mp3", "audio/i-sit-down.mp3", "audio/this-is-a-potato.mp3", "audio/carrot.mp3", "audio/this-is-a-giraffe.mp3", "audio/i-can-count-two.mp3", "audio/sweet-potato.mp3", "audio/apple.mp3", "audio/mouth.mp3", "audio/this-is-my-grandmother.mp3", "audio/book.mp3", "audio/pear.mp3", "art/mango.webp", "art/animals.webp", "art/father.webp", "art/onion.webp", "art/daily.webp", "art/body.webp", "art/carrot.webp", "art/dog.webp", "art/sister.webp", "art/colors.webp", "art/mother.webp", "art/fish.webp", "art/fruits.webp", "art/classroom.webp", "art/bag.webp", "art/baby.webp", "art/cat.webp", "art/family.webp", "art/corn.webp", "art/apple.webp", "art/pencil.webp", "art/numbers.webp", "art/cow.webp", "art/banana.webp", "art/vegetables.webp", "art/grape.webp", "art/tomato.webp", "art/book.webp", "inglisoar-logo.webp", "inglisoar-icon-192.png", "inglisoar-icon-512.png", "manifest-v12.webmanifest", "style-v12.css", "app-v13.js", "style-v13.css", "content-v14.js", "app-v14.js", "style-v14.css", "art/apple-v14.webp", "art/avocado-fruit.webp", "art/banana-v14.webp", "art/cherry-fruit.webp", "art/chocolate-milk.webp", "art/coconut-fruit.webp", "art/dragon-fruit.webp", "art/drinks-cover.webp", "art/durian-fruit.webp", "art/grapes-v14.webp", "art/guava-fruit.webp", "art/lemon-fruit.webp", "art/lime-fruit.webp", "art/mango-v14.webp", "art/milk-drink.webp", "art/orange-fruit.webp", "art/orange-juice.webp", "art/papaya-fruit.webp", "art/peach-fruit.webp", "art/pear-fruit.webp", "art/pineapple-fruit.webp", "art/rambutan-fruit.webp", "art/strawberry-fruit.webp", "art/strawberry-smoothie.webp", "art/water-drink.webp", "art/watermelon-fruit.webp", "audio/chocolate-milk.mp3", "audio/dragon-fruit.mp3", "audio/durian.mp3", "audio/guava.mp3", "audio/i-like-chocolate-milk.mp3", "audio/i-like-milk.mp3", "audio/i-like-orange-juice.mp3", "audio/i-like-strawberry-smoothie.mp3", "audio/i-like-water.mp3", "audio/lime.mp3", "audio/milk.mp3", "audio/orange-juice.mp3", "audio/papaya.mp3", "audio/rambutan.mp3", "audio/strawberry-smoothie.mp3", "audio/this-is-a-dragon-fruit.mp3", "audio/this-is-a-durian.mp3", "audio/this-is-a-guava.mp3", "audio/this-is-a-lime.mp3", "audio/this-is-a-papaya.mp3", "audio/this-is-a-rambutan.mp3", "audio/water.mp3", "app-v15.js", "style-v15.css", "ebook-kids.webp", "app-v16.js", "style-v16.css", "content-v16.js", "art/animal-bird.webp", "art/animal-cat.webp", "art/animal-chicken.webp", "art/animal-cow.webp", "art/animal-deer.webp", "art/animal-dog.webp", "art/animal-duck.webp", "art/animal-elephant.webp", "art/animal-fish.webp", "art/animal-frog.webp", "art/animal-giraffe.webp", "art/animal-goat.webp", "art/animal-horse.webp", "art/animal-lion.webp", "art/animal-monkey.webp", "art/animal-rabbit.webp", "art/animal-sheep.webp", "art/animal-snake.webp", "art/animal-tiger.webp", "art/animal-zebra.webp", "art/veg-broccoli.webp", "art/veg-cabbage.webp", "art/veg-carrot.webp", "art/veg-celery.webp", "art/veg-chili.webp", "art/veg-corn.webp", "art/veg-cucumber.webp", "art/veg-eggplant.webp", "art/veg-garlic.webp", "art/veg-green-bean.webp", "art/veg-lettuce.webp", "art/veg-mushroom.webp", "art/veg-onion.webp", "art/veg-pea.webp", "art/veg-potato.webp", "art/veg-pumpkin.webp", "art/veg-radish.webp", "art/veg-spinach.webp", "art/veg-sweet-potato.webp", "art/veg-tomato.webp", "audio/cabbage.mp3", "audio/celery.mp3", "audio/green-bean.mp3", "audio/lettuce.mp3", "audio/pumpkin.mp3", "audio/radish.mp3", "audio/spinach.mp3", "audio/this-is-a-cabbage.mp3", "audio/this-is-a-celery.mp3", "audio/this-is-a-green-bean.mp3", "audio/this-is-a-lettuce.mp3", "audio/this-is-a-pumpkin.mp3", "audio/this-is-a-radish.mp3", "audio/this-is-a-spinach.mp3", "audio/welcome-music.mp3", "app-v17.js", "style-v17.css", "audio/playful-music-v17.mp3", "art/home-book.webp", "art/home-pencil.webp", "art/home-puzzle.webp", "art/home-star.webp", "art/home-trophy.webp", "art/home-video.webp", "app-v18.js", "audio/playful-music-v18.mp3", "app-v19.js", "app-v20.js", "videos-v20.js", "video-ui-v20.js", "pronunciation-v21.js", "app-v21.js", "style-v21.css", "manifest-v22.webmanifest", "install-v22.js", "app-v22.js", "style-v22.css", "app-v23.js", "audio/playground-music-v23.mp3", "art/hero-reading-garden-v24.webp", "app-v24.js", "style-v24.css", "style-v25.css", "art/storybook-wallpaper-v25.webp", "manifest-v25.webmanifest"];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match('./')));else e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))})
+const CACHE = 'inglisoar-v2-5-fix-1';
+const files = [
+  './',
+  'index.html',
+  'manifest-v25.webmanifest',
+  'style-v25.css',
+  'app-v24.js',
+  'inglisoar-icon-192.png',
+  'inglisoar-icon-512.png',
+  'art/hero-reading-garden-v24.webp',
+  'art/storybook-wallpaper-v25.webp',
+  'audio/playground-music-v23.mp3'
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(CACHE).then(async (cache) => {
+      await Promise.allSettled(
+        files.map(async (url) => {
+          const res = await fetch(url, { cache: 'no-cache' });
+          if (res.ok) await cache.put(url, res);
+        })
+      );
+      await self.skipWaiting();
+    })
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== self.location.origin) return;
+
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      fetch(e.request).catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+    );
+    return;
+  }
+
+  e.respondWith(
+    caches.match(e.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(e.request).then((res) => {
+        if (res.ok && (e.request.destination === 'image' || e.request.destination === 'audio' || e.request.destination === 'script' || e.request.destination === 'style')) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+        }
+        return res;
+      });
+    })
+  );
+});

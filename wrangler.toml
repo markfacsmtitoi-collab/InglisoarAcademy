@@ -1,0 +1,8 @@
+﻿name = "inglisoar-academy-v3"
+main = "worker/index.js"
+compatibility_date = "2026-12-18"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "inglisoar-db"
+database_id = "7b10c889-efdd-43d9-98a5-e656540ce357"

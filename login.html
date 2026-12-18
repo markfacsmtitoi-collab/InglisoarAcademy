@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Inglisoar Academy</title>
+  <style>
+    :root {
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --student: #2563eb;
+      --teacher: #0f766e;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+      color: var(--text);
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(31, 41, 55, 0.12);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .tab {
+      border: 0;
+      background: transparent;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .tab.active[data-role="siswa"] { background: var(--student); color: #fff; }
+    .tab.active[data-role="guru"] { background: var(--teacher); color: #fff; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus { border-color: var(--student); }
+    body.role-guru input:focus { border-color: var(--teacher); }
+    .error { color: var(--danger); font-size: 0.85rem; min-height: 20px; margin-bottom: 10px; }
+    .btn {
+      width: 100%;
+      border: 0;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--student);
+      cursor: pointer;
+    }
+    body.role-guru .btn { background: var(--teacher); }
+    .hint {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 10px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body class="role-siswa">
+  <main class="card">
+    <div class="brand">
+      <img src="./inglisoar-icon-192.png" alt="Inglisoar Academy" />
+      <div>
+        <h1>Inglisoar Academy</h1>
+        <p>Silakan masuk sebagai Siswa atau Guru</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" type="button" data-role="siswa">👦 Siswa</button>
+      <button class="tab" type="button" data-role="guru">👩‍🏫 Guru</button>
+    </div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label id="idLabel" for="userId">Nama / NISN Siswa</label>
+        <input id="userId" type="text" placeholder="Contoh: budi" required />
+      </div>
+
+      <div class="field" id="classField">
+        <label for="kelas">Kelas</label>
+        <input id="kelas" type="text" placeholder="Contoh: 1A" required />
+      </div>
+
+      <div class="field">
+        <label id="passLabel" for="password">PIN Siswa</label>
+        <input id="password" type="password" placeholder="Masukkan PIN atau sandi" required />
+      </div>
+
+      <div class="error" id="errorMsg"></div>
+      <button class="btn" type="submit" id="submitBtn">Masuk sebagai Siswa</button>
+    </form>
+
+    <div class="hint">
+      <strong>Akun Demo (sementara):</strong><br />
+      Siswa: <code>budi</code> / Kelas: <code>1A</code> / PIN: <code>1234</code><br />
+      Guru: <code>guru</code> / Sandi: <code>inglisoar2026</code>
+    </div>
+  </main>
+
+  <script>
+    // Jika sudah login, langsung masuk ke index.html
+    try {
+      const existing = JSON.parse(localStorage.getItem('inglisoar-session') || 'null');
+      if (existing && existing.role) {
+        window.location.replace('./index.html');
+      }
+    } catch (_) {}
+
+    let activeRole = 'siswa';
+    const tabs = document.querySelectorAll('.tab');
+    const idLabel = document.getElementById('idLabel');
+    const userId = document.getElementById('userId');
+    const classField = document.getElementById('classField');
+    const kelasInput = document.getElementById('kelas');
+    const passLabel = document.getElementById('passLabel');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const form = document.getElementById('loginForm');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeRole = tab.dataset.role;
+        tabs.forEach(t => t.classList.toggle('active', t === tab));
+        document.body.className = 'role-' + activeRole;
+        errorMsg.textContent = '';
+
+        if (activeRole === 'siswa') {
+          idLabel.textContent = 'Nama / NISN Siswa';
+          userId.placeholder = 'Contoh: budi';
+          classField.style.display = 'block';
+          kelasInput.required = true;
+          passLabel.textContent = 'PIN Siswa';
+          submitBtn.textContent = 'Masuk sebagai Siswa';
+        } else {
+          idLabel.textContent = 'Email / Username Guru';
+          userId.placeholder = 'Contoh: guru';
+          classField.style.display = 'none';
+          kelasInput.required = false;
+          passLabel.textContent = 'Kata Sandi Guru';
+          submitBtn.textContent = 'Masuk sebagai Guru';
+        }
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorMsg.textContent = '';
+
+      const idVal = userId.value.trim().toLowerCase();
+      const passVal = document.getElementById('password').value.trim();
+      const kelasVal = kelasInput.value.trim().toUpperCase();
+
+      if (activeRole === 'siswa') {
+        if (idVal === 'budi' && kelasVal === '1A' && passVal === '1234') {
+          localStorage.setItem('inglisoar-session', JSON.stringify({
+            role: 'siswa',
+            name: 'Budi',
+            kelas: kelasVal,
+            loginAt: Date.now()
+          }));
+          window.location.replace('./index.html');
+        } else {
+          errorMsg.textContent = 'Nama, kelas, atau PIN siswa tidak cocok.';
+        }
+      } else {
+        if (idVal === 'guru' && passVal === 'inglisoar2026') {
+          localStorage.setItem('inglisoar-session', JSON.stringify({
+            role: 'guru',
+            name: 'Guru Inglisoar',
+            loginAt: Date.now()
+          }));
+          window.location.replace('./index.html');
+        } else {
+          errorMsg.textContent = 'Username atau kata sandi guru salah.';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

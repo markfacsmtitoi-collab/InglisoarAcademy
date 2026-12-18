@@ -14,8 +14,79 @@ function musicButton(){let b=document.getElementById('musicToggle');if(!b)return
 function syncMusic(){musicButton();if(!musicOn||voiceBusy||page==='videoPlayer'||document.hidden){bgMusic.pause();musicPlaying=false;musicButton();return}bgMusic.play().then(()=>{musicPlaying=!bgMusic.paused;musicButton()}).catch(()=>{musicPlaying=false;musicButton()})}
 function toggleMusic(){if(musicOn&&!musicPlaying&&!voiceBusy&&page!=='videoPlayer'){syncMusic();return}musicOn=!musicOn;try{localStorage.setItem('inglisoar-music',musicOn?'on':'off')}catch(e){}syncMusic()}
 function finishVoice(){voiceBusy=false;syncMusic()}
-function stopAudio(){if(audio){audio.pause();audio.currentTime=0;audio=null}if('speechSynthesis' in window)window.speechSynthesis.cancel();voiceBusy=false;queueMicrotask(syncMusic)}
+function stopAudio(){window.inglisoarMic?.stop();if(audio){audio.pause();audio.currentTime=0;audio=null}if('speechSynthesis' in window)window.speechSynthesis.cancel();voiceBusy=false;queueMicrotask(syncMusic)}
 function speak(w,slow=false){if(/^([1-9]|10)$/.test(w))w=topics[0].items[Number(w)-1][0];const label=document.getElementById('audioStatus');stopAudio();voiceBusy=true;syncMusic();const key=w.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const clip=new Audio('audio/'+key+'.mp3');clip.playbackRate=slow?.75:1;audio=clip;clip.addEventListener('playing',()=>{if(label)label.textContent='Listen and repeat!'});clip.addEventListener('ended',()=>{if(audio!==clip)return;audio=null;if(label)label.textContent='Tekan lagi untuk mengulang.';finishVoice()});if(label)label.textContent='Memutar suara…';clip.play().catch(()=>{if(audio!==clip)return;if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=slow?.64:.84;u.onend=()=>{if(audio!==clip)return;audio=null;if(label)label.textContent='Tekan lagi untuk mengulang.';finishVoice()};u.onerror=()=>{if(audio!==clip)return;audio=null;if(label)label.textContent='Suara belum tersedia. Coba lagi.';finishVoice()};speechSynthesis.speak(u)}else{if(label)label.textContent='Audio belum tersedia. Coba lagi.';audio=null;finishVoice()}})}
+window.inglisoarMic = (function () {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, activeStatusId = null, activeBtnId = null;
+
+  const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+  const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function setUi(state, text) {
+    const st = activeStatusId && document.getElementById(activeStatusId);
+    const btn = activeBtnId && document.getElementById(activeBtnId);
+    if (st && text) st.textContent = text;
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(state === 'listening'));
+      btn.textContent = state === 'listening' ? '⏹ Mendengarkan...' : '🎤 Ucapkan';
+    }
+  }
+
+  function stop() {
+    if (rec) { try { rec.stop(); } catch (_) {} rec = null; }
+    setUi('idle');
+  }
+
+  function toggle(expected, statusId, btnId) {
+    if (rec) { stop(); setUi('idle', 'Perekaman dihentikan.'); return; }
+    activeStatusId = statusId;
+    activeBtnId = btnId;
+    if (!SR) {
+      setUi('idle', 'Browser belum mendukung mikrofon otomatis. Pakai "Sudah diucapkan".');
+      return;
+    }
+    if (typeof stopAudio === 'function') stopAudio();
+
+    rec = new SR();
+    rec.lang = 'en-US';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+
+    setUi('listening', 'Mendengarkan... ucapkan "' + expected + '"');
+
+    rec.onresult = (e) => {
+      const heard = e.results?.[0]?.[0]?.transcript?.trim() || '';
+      const target = norm(expected), got = norm(heard);
+      const ok = Boolean(target) && (got === target || got.includes(target) || target.includes(got));
+      setUi('idle', ok
+        ? 'Cocok! Terdengar "' + heard + '".'
+        : 'Terdengar "' + heard + '" — coba lagi atau klik "Sudah diucapkan".');
+      rec = null;
+    };
+
+    rec.onerror = (e) => {
+      const msg = e.error === 'not-allowed'
+        ? 'Izin mikrofon ditolak. Pakai "Sudah diucapkan".'
+        : e.error === 'no-speech'
+          ? 'Suara belum terdengar. Coba lagi.'
+          : 'Gagal merekam (' + e.error + ').';
+      setUi('idle', msg);
+      rec = null;
+    };
+
+    rec.onend = () => {
+      if (rec) { setUi('idle'); rec = null; }
+    };
+
+    try { rec.start(); } catch (_) {
+      setUi('idle', 'Mikrofon tidak bisa dimulai. Pakai "Sudah diucapkan".');
+      rec = null;
+    }
+  }
+
+  return { toggle, stop, esc };
+})();
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#musicToggle')&&!musicPlaying)syncMusic()},{capture:true});
 document.addEventListener('keydown',e=>{if(!e.target.closest?.('#musicToggle')&&!musicPlaying)syncMusic()},{capture:true});
 document.addEventListener('visibilitychange',syncMusic);
@@ -130,7 +201,7 @@ function wsView(){if(!ws){go('worksheets');return}if(ws.complete&&ws.practice){a
  ws.marked=false;wsHasInk=false;wsColor=null;let inner='';
  if(q.type==='listen'){inner='<button class="primary audioBtn" onclick="speak(wsAudio(ws.tasks[ws.index].n))">🔊 Putar suara</button><p id="audioStatus" class="audioLabel">Dengarkan lalu pilih.</p><div class="wsChoices">'+q.opts.map((n,i)=>'<button class="wsChoice wsPic" aria-label="'+wsItem(n)[1]+'" onclick="wsAnswer('+i+',this)">'+visual(wsItem(n))+'</button>').join('')+'</div>'}
  else if(q.type==='fill'||q.type==='count'){inner=(q.type==='fill'?'<div class="wsMissing">'+q.n+'</div>':'<div class="wsCount">'+Array(Number(q.answer)).fill('<span>'+q.symbol+'</span>').join('')+'</div>')+'<div class="wsChoices">'+q.opts.map((n,i)=>'<button class="wsChoice" onclick="wsAnswer('+i+',this)">'+n.toUpperCase()+'</button>').join('')+'</div>'}
- else if(q.type==='say'||q.type==='act'){const sentence=q.sentence||(ws.chapter===9?'I like '+q.n.toLowerCase()+'.':ws.chapter===0?q.n:ws.chapter===1?'It is '+q.n.toLowerCase()+'.':ws.chapter===5?'This is my '+q.n.toLowerCase()+'.':ws.chapter===6?'Touch your '+q.n.toLowerCase():ws.chapter===7?'I '+q.n.toLowerCase()+'.':'This is '+(/^[aeiou]/i.test(q.n)?'an ':'a ')+q.n.toLowerCase()+'.');inner='<div class="wsBigVisual">'+visual(wsItem(q.n))+'</div><div class="wsSentence">'+sentence+'</div><button class="secondary" onclick="speak('+JSON.stringify(sentence).replace(/"/g,'&quot;')+')">🔊 Dengarkan</button><p class="audioLabel">Ucapkan sendiri dengan bantuan pendamping.</p>'}
+ else if(q.type==='say'||q.type==='act'){const sentence=q.sentence||(ws.chapter===9?'I like '+q.n.toLowerCase()+'.':ws.chapter===0?q.n:ws.chapter===1?'It is '+q.n.toLowerCase()+'.':ws.chapter===5?'This is my '+q.n.toLowerCase()+'.':ws.chapter===6?'Touch your '+q.n.toLowerCase():ws.chapter===7?'I '+q.n.toLowerCase()+'.':'This is '+(/^[aeiou]/i.test(q.n)?'an ':'a ')+q.n.toLowerCase()+'.');inner='<div class="wsBigVisual">'+visual(wsItem(q.n))+'</div><div class="wsSentence">'+sentence+'</div><button class="secondary" onclick="speak('+JSON.stringify(sentence).replace(/"/g,'&quot;')+')">🔊 Dengarkan</button><p class="audioLabel">Ucapkan sendiri dengan bantuan pendamping.</p>';const micTarget=q.type==='act'?(sentence||q.n||''):(q.n||'');const micSafe=window.inglisoarMic.esc(micTarget).replace(/'/g,'&#39;');inner+='<div class="speechButtons"><button type="button" class="secondary audioBtn" id="wsMicBtn" aria-pressed="false" onclick="window.inglisoarMic.toggle(\''+micSafe+'\',\'wsMicStatus\',\'wsMicBtn\')">🎤 Ucapkan</button></div><p id="wsMicStatus" class="audioLabel" role="status">Ucapkan sendiri dengan bantuan pendamping.</p>';}}
  else if(q.type==='read'){inner='<div class="wsRead">'+q.words.map((n,i)=>'<button onclick="speak(ws.tasks[ws.index].words['+i+'])">🔊 '+n+'</button>').join('')+'</div>'}
  else if(q.type==='trace'||q.type==='draw'){const h=q.type==='trace'?240:380;inner=(q.type==='trace'?'<div class="tracePrompt"><button class="secondary" onclick="speak(ws.tasks[ws.index].n,true)">🔊 Listen to the word</button></div>':'')+'<div class="wsCanvasBox traceBoard"><canvas id="wsGuide" width="720" height="'+h+'" aria-hidden="true"></canvas><canvas id="wsCanvas" width="720" height="'+h+'" aria-label="'+(q.type==='trace'?'Area menebalkan tulisan':'Area menggambar')+'"></canvas></div><div class="wsTools" role="group" aria-label="Alat menulis"><button class="traceTool selected" id="tracePen" onclick="wsSelectTool(\'pen\')" aria-pressed="true">✏️ Pena</button><button class="traceTool" id="traceEraser" onclick="wsSelectTool(\'erase\')" aria-pressed="false">▱ Penghapus</button><button class="traceTool" onclick="wsClear()">↻ Hapus semua</button></div><div class="wsTools wsPalette">'+['#173d79','#e33d47','#50aa57','#f7a820','#8c60c9'].map(c=>'<button class="wsSwatch '+(c===wsPen?'selected':'')+'" aria-label="Warna pena '+c+'" style="--pen:'+c+'" onclick="wsSetPen(\''+c+'\',this)"></button>').join('')+'</div><p class="audioLabel">Penghapus hanya menghapus tulisanmu, bayangannya tetap ada. Selesaikan bersama pendamping.</p>'}
  else if(q.type==='color'){inner='<div class="wsCanvasBox wsColorBox"><canvas id="wsColorCanvas" width="420" height="250" aria-label="Gambar '+q.n+'"></canvas></div><div class="wsChoices">'+q.opts.map((n,i)=>'<button class="wsChoice wsColorChoice" onclick="wsAnswer('+i+',this)"><span style="background:'+wsItem(n)[2]+'"></span>'+n+'</button>').join('')+'</div>'}
@@ -141,7 +212,7 @@ function wsView(){if(!ws){go('worksheets');return}if(ws.complete&&ws.practice){a
 }
 function wsAnswer(i,btn){if(ws.marked)return;let q=ws.tasks[ws.index],chosen=q.opts[i],correct=chosen===(q.type==='listen'?q.n:q.answer);ws.marked=true;ws.checked++;if(correct)ws.correct++;
  let f=document.getElementById('wsFeedback');f.className='feedback '+(correct?'good':'bad');f.textContent=correct?'Great job! Benar!':'Good try! Jawaban yang benar: '+(q.type==='listen'?q.n:q.answer.toUpperCase());document.querySelectorAll('.wsChoice').forEach((el,j)=>{el.disabled=true;if(q.opts[j]===(q.type==='listen'?q.n:q.answer))el.classList.add('wsCorrect');else if(j===i)el.classList.add('wsWrong')});if(q.type==='color')wsPaintColor(wsItem(chosen)[2]);document.getElementById('wsNext').disabled=false}
-function wsNext(){const q=ws.tasks[ws.index];if(['listen','fill','count','color'].includes(q.type)&&!ws.marked)return;if(['trace','draw'].includes(q.type)&&!wsHasInk)return;stopAudio();if(ws.index+1===ws.tasks.length){ws.complete=true;let old=wsDone(ws.chapter);if(!ws.practice&&(!old||ws.correct>old.correct)){if(!old)progress.stars+=3;progress.worksheets[ws.chapter]={correct:ws.correct,total:ws.checked};save()}}else ws.index++;wsView();syncMusic();window.scrollTo({top:0,behavior:'instant'})}
+function wsNext(){window.inglisoarMic?.stop();const q=ws.tasks[ws.index];if(['listen','fill','count','color'].includes(q.type)&&!ws.marked)return;if(['trace','draw'].includes(q.type)&&!wsHasInk)return;stopAudio();if(ws.index+1===ws.tasks.length){ws.complete=true;let old=wsDone(ws.chapter);if(!ws.practice&&(!old||ws.correct>old.correct)){if(!old)progress.stars+=3;progress.worksheets[ws.chapter]={correct:ws.correct,total:ws.checked};save()}}else ws.index++;wsView();syncMusic();window.scrollTo({top:0,behavior:'instant'})}
 function wsSelectTool(tool){wsTool=tool;for(const [id,selected] of [['tracePen',tool==='pen'],['traceEraser',tool==='erase']]){const el=document.getElementById(id);if(el){el.classList.toggle('selected',selected);el.setAttribute('aria-pressed',String(selected))}}let c=document.getElementById('wsCanvas');if(c)c.classList.toggle('eraserActive',tool==='erase')}
 function wsSetPen(c,btn){wsPen=c;document.querySelectorAll('.wsSwatch').forEach(el=>el.classList.toggle('selected',el===btn));wsSelectTool('pen')}
 function wsGuideDraw(){const c=document.getElementById('wsGuide'),ctx=c.getContext('2d'),q=ws.tasks[ws.index];ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);if(q.type!=='trace')return;ctx.font='bold 132px Arial';let size=Math.min(132,132*630/ctx.measureText(q.n).width);ctx.font='bold '+size+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#dce2eb';ctx.fillText(q.n,360,115);ctx.strokeStyle='#b7c5d8';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.strokeText(q.n,360,115);ctx.strokeStyle='#d6e2ef';ctx.beginPath();ctx.moveTo(22,194);ctx.lineTo(698,194);ctx.stroke();ctx.setLineDash([])}

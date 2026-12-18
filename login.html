@@ -1,162 +1,188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login - Inglisoar Academy</title>
-  <link rel="icon" href="./inglisoar-icon-192.png" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Masuk Premium — Inglisoar Academy</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --ink: #183454;
+      --muted: #5b6d82;
+      --brand: #2f5fb3;
+      --gold: #f0c94d;
+      --border: #dce5f2;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #eef4ff, var(--bg) 60%);
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
-      color: #1f2937;
     }
-    .card {
-      width: 100%;
-      max-width: 390px;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 12px 30px rgba(31, 41, 55, 0.12);
-    }
-    .brand {
+    .topbar {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
+      padding: 16px 28px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
     }
-    .brand img {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+    .brand { font-weight: 800; letter-spacing: 0.04em; }
+    .topbar a { color: var(--brand); text-decoration: none; font-weight: 600; }
+    .wrap {
+      max-width: 1080px;
+      margin: 36px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+    @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(24, 52, 84, 0.06);
+    }
+    .tag {
+      display: inline-block;
+      background: #eef4ff;
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.2; }
+    .hero-img {
+      width: 100%;
+      border-radius: 14px;
+      margin: 18px 0;
+      display: block;
       object-fit: cover;
+      background: #eef4ff;
     }
-    .brand h1 { margin: 0; font-size: 1.2rem; }
-    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: #6b7280; }
-    .field { margin-bottom: 14px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: 14px; }
     input {
       width: 100%;
-      padding: 11px 12px;
-      border: 1.5px solid #d1d5db;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      outline: none;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
     }
-    input:focus { border-color: #2563eb; }
-    .code-input {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .error { color: #dc2626; font-size: 0.85rem; min-height: 20px; margin-bottom: 10px; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
     .btn {
       width: 100%;
       border: 0;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #ffffff;
-      background: #2563eb;
-      cursor: pointer;
-    }
-    .hint {
-      margin-top: 14px;
-      font-size: 0.78rem;
-      color: #6b7280;
-      background: #f8fafc;
-      padding: 10px 12px;
       border-radius: 10px;
-      line-height: 1.45;
-      word-break: break-all;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
     }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .status { margin-top: 12px; font-size: 13px; color: #b42318; min-height: 18px; }
+    .footer-link { margin-top: 14px; font-size: 13px; color: var(--muted); text-align: center; }
+    .footer-link a { color: var(--brand); }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="brand">
-      <img src="./inglisoar-icon-192.png" alt="Inglisoar Academy" />
-      <div>
-        <h1>Inglisoar Academy</h1>
-        <p>Masukkan nama dan kode akses akun</p>
+  <header class="topbar">
+    <div class="brand">INGLISOAR ACADEMY</div>
+    <a id="adminLink" href="#admin">Admin</a>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <span class="tag">Belajar sambil bermain</span>
+      <h1>Fun and Easy English Learning for Kids!</h1>
+      <p class="note" style="font-size:15px;margin:0 0 12px;">Learn, Play, Speak &amp; Explore English!</p>
+      <img class="hero-img" src="./learning-source/art/ebook-kids.webp" alt="Ilustrasi belajar bahasa Inggris anak" />
+      <button type="button" class="btn btn-gold" id="demoBtn">Coba gratis · Numbers</button>
+      <p class="note" style="text-align:center;">Belajar angka, bermain matching game, latihan worksheet, dan kuis gratis.</p>
+    </section>
+
+    <section class="card">
+      <span class="tag">E-book + Akses Premium</span>
+      <h2 style="margin:0 0 6px;">Selamat datang!</h2>
+      <p class="note" style="margin:0 0 8px;">Masukkan nama orang tua atau guru dan kode dari admin untuk membuka semua materi.</p>
+
+      <form id="loginForm">
+        <label for="buyerName">Nama pembeli (orang tua / guru)</label>
+        <input id="buyerName" name="name" type="text" placeholder="Nama lengkap" required />
+
+        <label for="activationCode">Kode aktivasi</label>
+        <input id="activationCode" name="code" type="text" placeholder="ING-..." required />
+
+        <p class="note">
+          Gunakan nama dan kode yang sama saat masuk kembali. Nama dan waktu login tersimpan untuk pengelolaan akses. Jangan masukkan data pribadi anak.
+        </p>
+
+        <button type="submit" class="btn btn-primary">Masuk / aktifkan Premium</button>
+      </form>
+
+      <button type="button" class="btn btn-gold" id="buyBtn">Beli E-book + Premium · Rp65.000</button>
+      <div id="statusMsg" class="status" role="alert"></div>
+
+      <div class="footer-link">
+        Belum punya atau lupa kode? <a id="waLink" href="#" target="_blank" rel="noopener">Hubungi admin</a>.
       </div>
-    </div>
-
-    <form id="loginForm">
-      <div class="field">
-        <label for="userName">Nama Anda</label>
-        <input
-          id="userName"
-          type="text"
-          placeholder="Contoh: Rina"
-          autocomplete="name"
-          required
-        />
-      </div>
-
-      <div class="field">
-        <label for="accessCode">Kode Akun</label>
-        <input
-          id="accessCode"
-          class="code-input"
-          type="text"
-          placeholder="ING-3D42-0354-..."
-          autocomplete="off"
-          required
-        />
-      </div>
-
-      <div class="error" id="errorMsg"></div>
-      <button class="btn" type="submit">Masuk</button>
-    </form>
-
-    <div class="hint">
-      <strong>Kode Akun:</strong> <code>ING-3D42-0354-6B3C-418E-7AC1-EDF0-609A-2043</code>
-    </div>
+    </section>
   </main>
 
   <script>
-    try {
-      const existing = JSON.parse(localStorage.getItem('inglisoar-session') || 'null');
-      if (existing && existing.name) {
-        window.location.replace('./index.html');
-      }
-    } catch (_) {}
+    // Ganti dengan URL Worker V3.7 yang sudah di-deploy (jangan biarkan kosong di GitHub Pages)
+    const WORKER_BASE_URL = "https://GANTI-DENGAN-URL-WORKER-ANDA.workers.dev";
+    const ADMIN_WA_NUMBER = "6282182450779";
 
-    const VALID_CODE = 'ING-3D42-0354-6B3C-418E-7AC1-EDF0-609A-2043';
-    const normalizeCode = (v) => v.trim().toUpperCase().replace(/\s+/g, '');
+    document.getElementById("adminLink").href = `${WORKER_BASE_URL}/api/admin`;
+    document.getElementById("waLink").href =
+      `https://wa.me/${ADMIN_WA_NUMBER}?text=` +
+      encodeURIComponent("Halo admin Inglisoar Academy, saya ingin konfirmasi aktivasi / beli E-book + Premium.");
 
-    const form = document.getElementById('loginForm');
-    const errorMsg = document.getElementById('errorMsg');
+    document.getElementById("demoBtn").addEventListener("click", () => {
+      window.location.href = "./index.html?demo=numbers";
+    });
 
-    form.addEventListener('submit', (e) => {
+    document.getElementById("buyBtn").addEventListener("click", () => {
+      window.open(document.getElementById("waLink").href, "_blank", "noopener");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      errorMsg.textContent = '';
+      const statusEl = document.getElementById("statusMsg");
+      statusEl.textContent = "";
 
-      const userName = document.getElementById('userName').value.trim();
-      const inputCode = normalizeCode(document.getElementById('accessCode').value);
+      const name = document.getElementById("buyerName").value.trim();
+      const code = document.getElementById("activationCode").value.trim();
 
-      if (!userName) {
-        errorMsg.textContent = 'Nama wajib diisi.';
+      if (WORKER_BASE_URL.includes("GANTI-DENGAN-URL-WORKER-ANDA")) {
+        statusEl.textContent = "WORKER_BASE_URL belum diatur ke endpoint Worker V3.7.";
         return;
       }
 
-      if (inputCode === VALID_CODE) {
-        localStorage.setItem('inglisoar-session', JSON.stringify({
-          role: 'member',
-          name: userName,
-          code: VALID_CODE,
-          loginAt: Date.now()
-        }));
-        window.location.replace('./index.html');
-      } else {
-        errorMsg.textContent = 'Kode akun tidak valid.';
+      try {
+        const res = await fetch(`${WORKER_BASE_URL}/api/activate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ name, code })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          statusEl.textContent = data.message || "Kode aktivasi tidak valid atau gagal diverifikasi.";
+          return;
+        }
+        window.location.href = data.redirect || "./index.html";
+      } catch {
+        statusEl.textContent = "Gagal terhubung ke server aktivasi (cek CORS / status Worker).";
       }
     });
   </script>

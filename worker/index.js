@@ -139,11 +139,30 @@ function forAccount(res,user){
  const headers=new Headers(res.headers);headers.set('X-Inglisoar-Account',user.id);
  return new Response(res.body,{status:res.status,headers});
 }
+const ALLOWED_ORIGIN = 'https://markfacsmtitoi-collab.github.io';
+
+const withCors = (res, req) => {
+  const origin = req.headers.get('Origin');
+  const headers = new Headers(res.headers);
+  if (origin === ALLOWED_ORIGIN) {
+    headers.set('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
+    headers.set('Access-Control-Allow-Methods', 'GET, HEAD, POST, OPTIONS');
+    headers.set('Access-Control-Allow-Headers', 'Content-Type');
+    headers.set('Vary', 'Origin');
+  }
+  return new Response(res.body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers,
+  });
+};
 export default {async fetch(req,env){
-try{
+try{if (req.method === 'OPTIONS') {
+  return withCors(new Response(null, { status: 204 }), req);
+}
 const path=new URL(req.url).pathname;
 if(env.ACTIVATION_BATCH_SEED&&(path==='/'||path==='/admin'||path==='/api/access'))await seedActivationCodes(env);
-if(req.method==='POST')return await post(req,env,path);
+if(req.method==='POST') return withCors(await post(req,env,path), req);
 if(req.method!=='GET'&&req.method!=='HEAD')return deny(405);
 if(/^\/sw(?:-[\w-]+)?\.js$/.test(path))return new Response(new TextDecoder().decode(Uint8Array.from(atob(ASSETS['offline-sw.js']),c=>c.charCodeAt(0))),{headers:{'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-store','Service-Worker-Allowed':'/'}});
 if(path==='/admin'){if(!isAdmin(req,env))return html(adminLogin(!!req.headers.get('oai-authenticated-user-id')),req.headers.get('oai-authenticated-user-id')?403:200);return await dashboard(env);}
